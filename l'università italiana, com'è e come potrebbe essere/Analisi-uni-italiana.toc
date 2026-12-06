@@ -1,0 +1,4 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{Introduzione}{5}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Una radiografia dello stato attuale}{11}{chapter.1}%

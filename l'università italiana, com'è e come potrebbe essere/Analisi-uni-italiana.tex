@@ -1,0 +1,757 @@
+\documentclass[12pt, twoside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\geometry{a4paper ,  top = 2.5 cm , bottom = 2.5 cm, left = 2.5 cm , right = 2.5 cm}
+
+
+\usepackage{graphicx} 
+\usepackage{amsmath}
+\usepackage{amssymb}		% Required for inserting images
+\usepackage{amsfonts}
+\usepackage[most]{tcolorbox}
+\usepackage{amsthm}
+\usepackage{cancel}
+
+\newcommand{\prodscal}[2]{\vec{#1} \cdot \vec{#2}}
+\DeclareMathOperator{\tr}{tr}
+
+\usepackage{changepage}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\usepackage{eufrak}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{comment}
+\usepackage{titling}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{multicol}
+%\usepackage{subfigure} % dava problemi
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup{font=small}
+\usepackage{subcaption}
+
+% per gli SCRIPT
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode} % Per l'ambiente pseudocodice
+
+\usepackage{color}
+\usepackage{numprint}
+\npthousandsep{\,}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage{enumitem} % Per liste con indentazione
+
+\usepackage{tcolorbox}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,      
+	urlcolor=blue,
+	pdftitle={},
+	pdfpagemode=FullScreen,
+}
+
+\urlstyle{same}
+\usepackage{booktabs, multirow, makecell} % per il tipo di tabelle usate nel doc
+\usepackage{rotating} % per girare le tabelle in orizzontale
+
+% Definizione dell'intestazione per pagine dispari (Odd)
+\fancyhead[LO]{\textbf{\thepage}}  % Numero di pagina in grassetto a sinistra
+\fancyhead[RO]{\nouppercase\rightmark}         % Capitolo e sezione a destra
+
+% Definizione dell'intestazione per pagine pari (Even)
+\fancyhead[LE]{\nouppercase\leftmark}          % Capitolo e sezione a sinistra
+\fancyhead[RE]{\textbf{\thepage}}  % Numero di pagina in grassetto a destra
+
+% Cancella il footer
+\fancyfoot{}
+\setlength{\headheight}{14.49998pt}
+\addtolength{\topmargin}{-2.49998pt}
+% Personalizzazione della linea orizzontale
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+\addto\captionsitalian{\renewcommand*\figurename{\textsc{Fig.}}}
+\addto\captionsitalian{\renewcommand*\tablename{\textsc{Tab.}}}
+
+
+\definecolor{lstbg}{HTML}{F7F7F7}
+\definecolor{lstframe}{HTML}{D9D9D9}
+\definecolor{lstnumbers}{HTML}{808080}
+\definecolor{lstkeyword}{HTML}{0000CC}
+\definecolor{lstcomment}{HTML}{008000}
+\definecolor{lststring}{HTML}{A31515}
+\definecolor{lstidentifier}{HTML}{111111}
+\definecolor{lstemph}{HTML}{795E26}
+
+
+
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\title{L'università italiana}
+\author{Nicolò Mone}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+
+
+
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\begin{document}
+	
+	
+	\begin{titlepage}
+		\centering
+		\vspace*{3cm}
+		{\huge\bfseries L'università italiana \par}
+		{\Large\bfseries com'è e come potrebbe essere \par}
+		\vspace{2cm}
+		{\Large\itshape Nicolò Mone\par}
+		
+		\vfill
+	\end{titlepage}
+	\pagestyle{empty}
+	\vspace*{\fill}
+	Qui di solito ci va la common creative license ma vabbè
+	\cleardoublepage
+	\vspace*{8cm}
+	\begin{center}
+		\begin{flushright}
+			\small\emph{Qualcosa di commovente
+			}
+		\end{flushright}
+		\vspace*{\fill}
+	\end{center}
+	\cleardoublepage
+	\pagestyle{fancy}
+	
+	
+	%
+	%
+	\chapter*{Introduzione}
+	
+	\addcontentsline{toc}{chapter}{Introduzione}
+	
+	\markboth{Introduzione}{Introduzione}
+	
+	\emph{Pisa, \today} \hfill Nicolò Mone
+	
+	
+	%
+	%
+	\tableofcontents
+	%
+	%
+	
+	\chapter*{Prologo}
+	
+	\chapter{Una radiografia dello stato attuale}
+	
+	
+	\small
+	\begin{table}[htbp]
+		\centering
+		\caption{Le dimensioni del sistema universitario in Italia dall'a.a. 1955-56 all'a.a. 1995-96 (valori assoluti e variazioni \%)}
+		\begin{tabular}{lrrrrr}
+			\toprule
+			& '55--56 & '65--66 & '75--76 & '85--86 & '95--96 \\
+			\midrule
+			Città sedi di Università        & 27 & 32 & 44 & 47 & 57 \\
+			Facoltà                          & 193 & 225 & 288 & 314 & 417 \\
+			Facoltà per sede universitaria   & 7,1 & 7,0 & 6,5 & 6,7 & 7,3 \\
+			Studenti iscritti                & 210.228 & 402.938 & 935.795 & 1.113.175 & 1.685.403 \\
+			Professori                       & 4.858 & 7.368 & 20.460 & 28.078 & 34.358 \\
+			Studenti per professore          & 43,3 & 54,7 & 45,7 & 39,6 & 49,1 \\
+			\midrule
+			\multicolumn{6}{l}{\itshape Variazioni \% tra decenni} \\
+			Città sedi di Università        & 18,5 & 37,5 & 6,8 & 21,3 & \\
+			Facoltà                         & 16,6 & 28,0 & 9,0 & 32,8 & \\
+			Facoltà per sede universitaria  & $-$1,6 & $-$6,9 & 2,1 & 9,5 & \\
+			Studenti iscritti               & 91,7 & 132,2 & 19,0 & 51,4 & \\
+			Professori                      & 51,7 & 177,7 & 37,2 & 22,4 & \\
+			Studenti per professore         & 26,4 & $-$16,4 & $-$13,3 & 23,7 & \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\small
+	\begin{table}[htbp]
+		\centering
+		\caption{Sistema universitario: indicatori di struttura (valori medi)}
+		\begin{tabular}{lrrr}
+			\toprule
+			& 1993/94 & 1994/95 & Var. \% \\
+			\midrule
+			Studenti per ateneo & 22.636,24 & 28.792,23 & 27,2 \\
+			Facoltà per ateneo & 5,59 & 6,74 & 20,6 \\
+			Corsi di laurea per ateneo & 16,30 & 20,04 & 22,9 \\
+			Studenti per corso di laurea & 1.453,51 & 1.437,05 & $-$1,1 \\
+			Corsi di diploma per ateneo & 6,24 & 7,51 & 20,4 \\
+			Studenti per corso di diploma & 69,14 & 78,18 & 13,1 \\
+			Studenti residenti fuori regione & 20,15 & 18,30 & $-$9,2 \\
+			Studenti per docente (compresi i ricercatori) & 30,91 & 30,92 & 0,03 \\
+			\textbf{Studenti per docente (esclusi i ricercatori)} & \textbf{47,85} & \textbf{49,67} & \textbf{3,80} \\
+			Studenti per docente a contratto & 620,10 & 511,82 & $-$17,46 \\
+			Corsi attivati per docente, compresi i ricercatori & 1,25 & 0,99 & $-$20,80 \\
+			Corsi attivati per docente, esclusi i ricercatori & 1,95 & 1,59 & $-$18,46 \\
+			Studenti su personale TA & 30,87 & 27,77 & $-$10,04\\
+			Studenti fuori regione per posti letto & 8,85 & 11,03 & 24,63\\
+			Iscritti per assegno di studio & 39,20 & 39, 77 & 1,45\\
+			Posti per iscritto & 0,06 & 0,04 & $-$33.33\\
+			Posti aula per iscritto & 0,44 & 0,38 & $-$13.64\\
+			Mq per iscritto & 0,62&0,53&$-$14,52\\
+			Studenti per aula & 159,00&224,12&40,96\\
+			Posti in biblioteca per iscritto & 0,04&0,04&0\\
+			Mq in biblioteca per iscritto & 0,22&0,22&0\\
+			Personale per biblioteca & 1,79& 1,62&$-$9,50\\
+			\midrule
+			\multicolumn{4}{@{}l}{Indicatori in milioni} \\
+			Spesa media per iscritto (milioni) & 7,25 & 6,11 & $-$15,72 \\
+			Tasse e contributi medi per iscritto (milioni) & 0,71 & 0,76 & 7,04 \\
+			\midrule
+			\multicolumn{4}{@{}l}{Indicatori in percentuale} \\
+			Spesa immobilizzazioni tecniche su totale spesa  & 2,80 & 2,22 & $-$20,71 \\
+			Spesa personale docente su totale spesa  & 34,90 & 38,15 & 9,31 \\
+			Spesa personale T/A su totale spesa & 17,45 & 21,15 & 21,20\\ 
+			Spesa corrente su totale spesa & 72,24 & 84,27 & 16,25\\
+			Spesa ricerca scientifica su totale spesa & 4,49 & 4,97 & 0,20\\
+			Supplenze sul numero dei corsi & 31,54 & 33,27 & 5,49\\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione Censis su dati CRUI. (*) Le rilevazioni degli a.a. 1993/94 e 1994/95 coprono rispettivamente il 70\% e l'89\% delle istituzioni universitarie.}
+	\end{table}
+	
+	
+	\begin{sidewaystable}
+	%\begin{table}[htbp]
+		\centering
+		\caption{Personale insegnante ai corsi di laurea nelle Università, per facoltà e posizione giuridica (valori assoluti)}
+		\footnotesize
+		\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+			\toprule
+			Posizione & SMFN & Far. & Med. & Ing. & Arch. & Agr. & Vet. & Econ. & Pol. & Giur. & Lett. & Mag. & Alt. & Tot. \\
+			\midrule
+			Prof. ordinari e straordinari & 2.372 & 347 & 2.724 & 1.924 & 382 & 635 & 266 & 988 & 423 & 882 & 1.537 & 333 & 475 & 13.288 \\
+			Prof. fuori ruolo & 132 & 14 & 237 & 105 & 20 & 37 & 21 & 31 & 32 & 45 & 164 & 32 & 36 & 906 \\
+			Prof. incaricati & 53 & 26 & 51 & 73 & 103 & 112 & 4 & 172 & 38 & 101 & 107 & 156 & 76 & 1.072 \\
+			Prof. associati & 3.228 & 509 & 3.926 & 2.190 & 636 & 649 & 213 & 949 & 530 & 421 & 1.822 & 510 & 682 & 16.265 \\
+			Prof. a contratto & 353 & 132 & 1.432 & 513 & 224 & 140 & 70 & 1.196 & 185 & 249 & 518 & 298 & 434 & 5.744 \\
+			Ricercatori & 2.479 & 470 & 4.253 & 2.143 & 640 & 687 & 311 & 1.266 & 619 & 1.076 & 2.402 & 717 & 709 & 17.772 \\
+			Assistenti & 166 & 11 & 774 & 156 & 55 & 67 & 9 & 229 & 80 & 264 & 162 & 63 & 68 & 2.104 \\
+			Esperti e collaboratori & 75 & 20 & 44 & 37 & 8 & 17 & 9 & 45 & 126 & 33 & 504 & 180 & 308 & 1.406 \\
+			Contrattisti & -- & -- & -- & -- & -- & -- & -- & -- & -- & --& 9 & 2 & -- & 11 \\
+			\midrule
+			Totale & 8.834 & 1.521 & 13.425 & 7.099 & 1.988 & 2.256 & 902 & 4.982 & 2.011 & 3.017 & 7.171 & 2.166 & 2.739 & 58.111 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione su dati Istat. Legenda facoltà: SMFN = Scienze matematiche, fisiche e naturali; Far. = Farmacia; Med. = Medicina e chirurgia; Ing. = Ingegneria; Arch. = Architettura; Agr. = Agraria; Vet. = Medicina veterinaria; Econ. = Economia; Pol. = Scienze politiche; Giur. = Giurisprudenza; Lett. = Lettere e filosofia; Mag. = Magistero; Alt. = Altre facoltà.}
+	%\end{table}
+	\end{sidewaystable}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Quota di spesa pubblica (\% su spesa pubblica totale) riservata all'istruzione universitaria}
+		\footnotesize
+		\begin{tabular}{@{}llp{4cm}p{4cm}p{4cm}@{}}
+			\toprule
+			& Paese & Spese dirette $+$ sussidi al settore privato & Spese pubbliche  dirette a servizi educativi & Sussidi pubblici al settore privato \\
+			\midrule
+			\multirow{7}{*}{\rotatebox[origin=c]{90}{N.America}}
+			& Canada & 4,7 & 3,4 & 1,4 \\
+			& Messico & -- & 3,9 & -- \\
+			& Stati Uniti & 3,6 & 3,2 & 0,4 \\
+			\cmidrule(l){2-5}
+			\multirow{3}{*}{\rotatebox[origin=c]{90}{Pacifico}}
+			& Australia & 3,8 & 2,9 & 0,9 \\
+			& Giappone & 1,1 & 1,1 & -- \\
+			& Nuova Zelanda & 4,4 & 3,0 & 1,3 \\
+			\cmidrule(l){2-5}
+			\multirow{12}{*}{\rotatebox[origin=c]{90}{Unione Europea}}
+			& Austria & 2,1 & 2,0 & 0,1 \\
+			& Belgio & 1,7 & 1,7 & 0,04 \\
+			& Danimarca & 3,4 & 2,1 & 1,3 \\
+			& Finlandia & 3,6 & 2,8 & 0,8 \\
+			& Francia & 1,8 & 1,6 & 0,2 \\
+			& Germania & 2,1 & 1,9 & 0,2 \\
+			& Grecia & 2,3 & 2,1 & 0,2 \\
+			& Irlanda & 2,9 & 2,3 & 0,6 \\
+			& \textbf{Italia} & \textbf{1,5} & \textbf{1,4} & \textbf{0,1} \\
+			& Lussemburgo & -- & -- & -- \\
+			& Paesi Bassi & 2,9 & 2,1 & 0,8 \\
+			& Portogallo & -- & -- & -- \\
+			& Regno Unito & 2,6 & 1,5 & 1,1 \\
+			& Spagna & 2,1 & 1,9 & 0,2 \\
+			& Svezia & 2,9 & 2,0 & 1,1 \\
+			\cmidrule(l){2-5}
+			\multirow{6}{*}{\rotatebox[origin=c]{90}{Altri paesi OCSE}}
+			& Repubblica ceca & 2,1 & 1,7 & 0,4 \\
+			& Ungheria & 2,0 & 2,6 & 0,5 \\
+			& Islanda & 2,9 & 1,6 & 1,2 \\
+			& Norvegia & 3,9 & 2,5 & 1,4 \\
+			& Svizzera & 3,3 & 3,2 & 0,2 \\
+			& Turchia & -- & -- & -- \\
+			\midrule
+			& \textit{Media paesi OCSE} & 2,8 & 2,3 & 0,6 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione su dati OCSE.}
+	\end{table}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Ripartizione della spesa del Ministero dell'Università e della Ricerca scientifica e tecnologica secondo le principali rubriche (valori assoluti in miliardi)}
+		\begin{tabular}{@{}llrrrr@{}}
+			\toprule
+			& & Servizi generali & Ricerca sci. e tec. & Istruz. universitaria & Totale \\
+			\midrule
+			\multirow{4}{*}{\textbf{Previsioni 1995}}
+			& Spese correnti & 159,50 & 158,90 & 8.023,80 & 8.342,20 \\
+			& Conto capitale & 289,70 & 3.599,40 & 653,40 & 4.542,50 \\
+			& \textbf{Totale} & \textbf{449,20} & \textbf{3.758,30} & \textbf{8.677,20} & \textbf{12.884,70} \\
+			& Composizione \% & 3,5 & 29,2 & 67,3 & 100 \\
+			\midrule
+			\multirow{4}{*}{\textbf{Previsioni 1996}}
+			& Spese correnti & 224,70 & 162,40 & 7.936,70 & 8.323,90 \\
+			& Conto capitale & 238,50 & 2.104,70 & 622,30 & 2.965,50 \\
+			& \textbf{Totale} & \textbf{463,20} & \textbf{2.267,20} & \textbf{8.559,00} & \textbf{11.289,40} \\
+			& Composizione \% & 4,1 & 20,1 & 75,8 & 100 \\
+			\midrule
+			\multirow{4}{*}{\textbf{Previsioni 1997}}
+			& spese correnti & 52,20 & 153,50 & 9837,60 & 10043,30\\
+			& conto capitale & 143,30 & 3404,60 & 474,40 & 4022,30\\
+			& \textbf{totale} & 195,50 & 3558,10 & 10312,00 & 14065,60\\
+			& composizione percentuale & 1,4 & 25,3 & 73,3 & 100\\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione Censis su dati Ministero dell'Università e della ricerca scientifica e tecnologica.}
+	\end{table}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Finanziamento del sistema universitario, 1990 (valori assoluti in miliardi e composizione \%)}
+		\footnotesize
+		\setlength{\tabcolsep}{2.5pt}
+		\begin{tabular}{@{}lrrrrr@{\hspace{4pt}}rrrrr@{}}
+			\toprule
+			& \multicolumn{5}{c}{Valori assoluti (miliardi)} & \multicolumn{5}{c}{Composizione \%} \\
+			\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+			& \makecell[rt]{Un.\\statali} & \makecell[rt]{Un.\\libere} & ISEF & \makecell[rt]{Enti dir.\\allo studio} & \makecell[rt]{To-\\tale} & \makecell[rt]{Un.\\statali} & \makecell[rt]{Un.\\libere} & ISEF & \makecell[rt]{Enti dir.\\allo studio} & \makecell[rt]{To-\\tale} \\
+			\midrule
+			\multicolumn{11}{@{}l}{\textbf{Finanziamento pubblico}} \\
+			Stato & 7.575,3 & 132,865 & 2,736 & 26,938 & 7.737,88 & 85,41 & 32,29 & 10,89 & 4,06 & 77,61 \\
+			CNR & 149,353 & 2,413 & 0,093 & -- & 151,859 & 1,68 & 0,59 & 0,37 & -- & 1,52 \\
+			Enti locali & 109,047 & 5,607 & 1,349 & 434,407 & 550,41 & 1,23 & 1,36 & 5,37 & 65,40 & 5,52 \\
+			Altri enti pubblici & 88,815 & 6,105 & -- & 9,735 & 104,655 & 1,0 & 1,48 & -- & 1,47 & 1,05 \\
+			Entrate proprie & 168,822 & -- & -- & 56,655 & 225,477 & 1,9 & -- & -- & 8,53 & 2,26 \\
+			\textbf{Totale pubblico} & \textbf{8.091,4} & \textbf{146,99} & \textbf{4,178} & \textbf{527,735} & \textbf{8.770,281} & \textbf{91,2} & \textbf{35,72} & \textbf{16,62} & \textbf{79,46} & \textbf{87,97} \\
+			\midrule
+			\multicolumn{11}{@{}l}{\textbf{Finanziamento privato}} \\
+			Studenti, di cui: & 473,137 & 134,562 & 13,15 & 135,814 & 756,663 & 5,33 & 32,7 & 52,33 & 20,45 & 7,59 \\
+			\quad tasse & 218,14 & 63,234 & 5,128 & 69,4 & 355,902 & 2,46 & 15,37 & 20,41 & 10,45 & 3,57 \\
+			\quad contributi & 248,208 & 64,937 & 7,769 & -- & 320,914 & 2,8 & 15,78 & 30,91 & -- & 3,22 \\
+			\quad diritti di segreteria & 6,789 & 6,391 & 0,253 & -- & 13,433 & 0,08 & 1,55 & 1,01 & -- & 0,1 \\
+			\quad tariffe & -- & -- & -- & 66,414 & 66,414 & -- & -- & -- & 10,0 & 0,67 \\
+			Privati & 88,815 & 19,913 & 0,677 & 0,299 & 109,704 & 1,0 & 4,84 & 2,69 & 0,05 & 1,1 \\
+			Entrate proprie & 215,723 & 110,01 & 7,126 & 0,343 & 333,202 & 2,43 & 26,74 & 28,36 & 0,05 & 3,34 \\
+			\textbf{Totale privato} & \textbf{777,675} & \textbf{264,485} & \textbf{21,953} & \textbf{136,456} & \textbf{1.199,569} & \textbf{8,77} & \textbf{64,28} & \textbf{83,38} & \textbf{20,54} & \textbf{12,03} \\
+			\midrule
+			\textbf{Totale generale} & \textbf{8.869,1} & \textbf{411,475} & \textbf{25,131} & \textbf{664,191} & \textbf{9.969,85} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione su dati Murst e Istat, Rilevazione dei bilanci delle università e degli enti per il diritto allo studio.}
+	\end{table}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{L'importo di tasse e contributi universitari, per sede universitaria, 1993--1995 (valori assoluti in migliaia di lire)}
+		\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{@{}lrrrrr@{}}
+			\toprule
+			Sede & 1993 & 1994 & 1995 & Var.\ 93--95 & Var.\ \% 93--95 \\
+			\midrule
+			Torino               & 495 & 768 & 1.064 & 569 & 114,9 \\
+			Torino Politecnico   & 931 & 1.163 & 1.189 & 258 & 27,7 \\
+			Milano               & 983 & 1.260 & 1.497 & 514 & 52,3 \\
+			Milano Politecnico   & 959 & 1.362 & 1.312 & 353 & 36,8 \\
+			Bergamo              & 2.286 & 1.275 & 1.093 & $-$1.193 & $-$52,2 \\
+			Brescia              & 637 & 800 & 1.151 & 514 & 80,7 \\
+			Pavia                & 771 & 947 & 1.152 & 381 & 49,4 \\
+			Trento               & 511 & 680 & 801 & 290 & 56,8 \\
+			Verona               & 390 & 952 & 1.155 & 765 & 196,2 \\
+			Venezia Ca' Foscari  & 686 & 830 & 1.250 & 564 & 82,2 \\
+			Venezia Architettura & 356 & 740 & 883 & 527 & 148,0 \\
+			Padova               & 572 & 905 & 1.127 & 555 & 97,0 \\
+			Udine                & 458 & 548 & 1.013 & 555 & 121,2 \\
+			Trieste              & 450 & 830 & 940 & 490 & 108,9 \\
+			Genova               & 729 & 1.073 & 1.013 & 284 & 39,0 \\
+			Parma                & 881 & 932 & 1.314 & 433 & 49,1 \\
+			Modena               & 1.046 & 1.366 & 1.264 & 218 & 20,8 \\
+			Bologna              & 836 & 935 & 1.248 & 412 & 49,3 \\
+			Ferrara              & 787 & 735 & 1.304 & 517 & 65,7 \\
+			Firenze              & 752 & 818 & 1.053 & 301 & 40,0 \\
+			Pisa                 & 606 & 740 & 1.050 & 444 & 73,3 \\
+			Siena                & 574 & 840 & 1.073 & 499 & 86,9 \\
+			Perugia              & 708 & 679 & 1.019 & 311 & 43,9 \\
+			Ancona               & 630 & 785 & 984 & 354 & 56,2 \\
+			Macerata             & 333 & 498 & 694 & 361 & 108,4 \\
+			Camerino             & 445 & 463 & 885 & 440 & 98,9 \\
+			Viterbo (Tuscia)     & 475 & 589 & 540 & 65 & 13,7 \\
+			Roma La Sapienza     & 715 & 671 & 607 & $-$108 & $-$15,1 \\
+			Roma Tor Vergata     & 362 & 342 & 806 & 444 & 122,7 \\
+			Roma Tre             & -- & 715 & 1.321 & -- & -- \\
+			Cassino              & 222 & 270 & 620 & 398 & 179,3 \\
+			L'Aquila             & 463 & 496 & 790 & 327 & 70,6 \\
+			Chieti (D'Annunzio)  & 426 & 820 & 998 & 572 & 134,3 \\
+			Teramo               & 326 & 936 & 1.041 & 715 & 219,3 \\
+			Campobasso           & 369 & 341 & 976 & 607 & 164,5 \\
+			Napoli Federico II   & 508 & 727 & 735 & 227 & 44,7 \\
+			Napoli Seconda       & 744 & 499 & 1.103 & 359 & 48,3 \\
+			Napoli (Istituto navale) & 376 & 848 & 691 & 315 & 83,8 \\
+			Napoli L'Orientale   & 333 & 409 & 787 & 454 & 136,3 \\
+			Salerno              & 243 & 332 & 403 & 160 & 65,8 \\
+			Bari                 & 185 & 173 & 513 & 328 & 177,3 \\
+			Bari Politecnico     & 211 & 239 & 384 & 173 & 82,0 \\
+			Lecce                & 151 & 220 & 514 & 363 & 240,4 \\
+			Potenza              & 466 & 421 & 625 & 159 & 34,1 \\
+			Cosenza              & 343 & 369 & 483 & 140 & 40,8 \\
+			Reggio Calabria      & 369 & 391 & 644 & 275 & 74,5 \\
+			Palermo              & 260 & 264 & 455 & 195 & 75,0 \\
+			Messina              & 281 & 269 & 490 & 209 & 74,4 \\
+			Catania              & 276 & 297 & 572 & 296 & 107,2 \\
+			Sassari              & 462 & 567 & 805 & 343 & 74,2 \\
+			Cagliari             & 236 & 466 & 431 & 195 & 82,6 \\
+			\textbf{Totale}		 & 587 & 718 & 897 & 310 & 52,8\\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione su dati Istat e Murst.}
+	\end{table}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Sistema universitario: indicatori di prodotto}
+		\begin{tabular}{@{}lrrr@{}}
+			\toprule
+			& 1993/94 & 1994/95 & Var.\ \% \\
+			\midrule
+			\multicolumn{4}{@{}l}{\textbf{Valori medi}} \\
+			Spesa totale per laureato (in milioni) & 140,83 & 98,11 & $-$30,33 \\
+			Esami per docente, compresi i ricercatori & 77,90 & 81,07 & 4,07 \\
+			Esami per docente, esclusi i ricercatori & 120,24 & 129,81 & 7,96 \\
+			Laureati per docente, compresi i ricercatori & 1,95 & 1,97 & 1,03 \\
+			Laureati per docente, esclusi i ricercatori & 3,02 & 3,16 & 4,64 \\
+			Voto di laurea & 104,66 & 104,16 & $-$0,48 \\
+			Anni di iscrizione dei laureati & 7,48 & 7,24 & $-$3,21 \\
+			Età dei laureati & 27,21 & 27,27 & 0,22 \\
+			Percentuale di studenti fuori corso & 35,07 & 36,89 & 5,19 \\
+			\makecell[lt]{Studenti partecipanti al programma Erasmus\\su totale studenti} & 0,006 & 0,010 & 66,67 \\
+			Iscritti a corsi di diploma su totale iscritti & 0,015 & 0,020 & 33,33 \\
+			\makecell[lt]{Diploma e scuole dirette a fini speciali\\su totale corsi di laurea} & 0,60 & 0,59 & $-$1,67 \\
+			\midrule
+			\multicolumn{4}{@{}l}{\textbf{Tassi di proseguimento}} \\
+			Dal I al II anno & 77,44 & 72,41 & $-$6,50 \\
+			Dal II al III anno & 88,70 & 84,86 & $-$4,33 \\
+			\midrule
+			\multicolumn{4}{@{}l}{\textbf{Valori medi}} \\
+			Docenti per dipartimento & 30,78 & 34,73 & 12,83 \\
+			Docenti per istituto & 10,09 & 10,37 & 2,78 \\
+			Dipartimenti per facoltà & 2,59 & 2,81 & 8,49 \\
+			Istituti per facoltà & 4,53 & 4,97 & 9,71 \\
+			Volumi pubblicati per docente & 0,17 & 0,21 & 23,53 \\
+			Articoli pubblicati per docente & 1,80 & 1,89 & 5,00 \\
+			Convegni per dipartimento o istituto & 2,07 & 2,23 & 7,73 \\
+			Seminari per dipartimento o istituto & 9,99 & 11,06 & 10,71 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione Censis su dati CRUI. (*) Le rilevazioni degli anni accademici 1993/94 e 1994/95 coprono rispettivamente il 70\% e l'89\% delle istituzioni universitarie.}
+	\end{table}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Laureati per gruppi di corsi di laurea, anno solare 1995 (valori assoluti e \%)}
+		\begin{tabular}{@{}lrrrrr@{}}
+			\toprule
+			Gruppo di corso & Laureati & \makecell[tr]{Laureati\\fuori corso} & \makecell[tr]{Laureati\\su iscritti (\%)} & \makecell[tr]{Tasso di\\produttività$^{(*)}$} & \makecell[tr]{Fuori corso\\su laureati (\%)} \\
+			\midrule
+			Scientifico      & 13.413 & 11.865 & 7,50 & 36,10 & 88,46 \\
+			Medico           & 7.641  & 5.148  & 11,35 & 80,00 & 67,37 \\
+			Ingegneria       & 15.798 & 14.712 & 5,69  & 33,30 & 93,13 \\
+			Agrario          & 2.544  & 2.315  & 7,14  & 45,40 & 91,00 \\
+			Economico        & 19.651 & 18.295 & 7,40  & 32,00 & 93,10 \\
+			Politico-sociale & 7.217  & 6.444  & 5,21  & 21,70 & 89,29 \\
+			Giuridico        & 16.361 & 15.404 & 5,41  & 33,60 & 94,15 \\
+			Letterario       & 22.252 & 20.265 & 6,34  & 34,00 & 91,07 \\
+			\midrule
+			\textbf{Totale}  & \textbf{104.877} & \textbf{94.448} & \textbf{6,49} & \textbf{33,20} & \textbf{90,06} \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize $^{(*)}$ Per tasso di produttività si intende il rapporto tra il numero dei laureati e il numero complessivo degli immatricolati cinque anni prima. Fonte: elaborazione su dati Istat, 1996.}
+	\end{table}
+	
+	\small
+	\begin{sidewaystable}[htbp]
+		\centering
+		\caption{Servizi prestati dagli enti per il diritto allo studio (destinatari e spesa in miliardi)}
+		\footnotesize
+		\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{@{}lrrrrrrrrrr@{}}
+			\toprule
+			& \multicolumn{2}{c}{1986} & \multicolumn{2}{c}{1987} & \multicolumn{2}{c}{1988} & \multicolumn{2}{c}{1989} & \multicolumn{2}{c}{1990} \\
+			\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+			Servizio & dest. & spesa & dest. & spesa & dest. & spesa & dest. & spesa & dest. & spesa \\
+			\midrule
+			Assegni di studio & 21.560 & 33.942 & 24.986 & 39.082 & 30.185 & 42.244 & 30.571 & 39.165 & 30.153 & 38.574 \\
+			Borse di studio & 10.045 & 8.983 & 7.584 & 9.719 & 15.543 & 11.161 & 12.000 & 12.138 & 12.460 & 13.050 \\
+			\quad mense universitarie & 22.417.723 & -- & 18.876.127 & -- & 21.128.522 & -- & 18.785.754 & -- & 19.746.273 & -- \\
+			\quad mense convenzionate & 7.504.279 & 16.747 & 4.799.461 & 31.177 & 4.492.818 & 23.859 & 6.440.981 & 41.409 & 6.445.754 & 40.303 \\
+			\quad \textit{Totale pasti} & \textit{29.922.002} & & \textit{23.675.588} & & \textit{25.621.440} & & \textit{25.246.735} & & \textit{26.192.027} & \\
+			\quad pensionati universitari & 21.487 & & 21.191 & & 23.252 & & 23.403 & & 24.609 & \\
+			\quad pensionati convenzionati & 1.025 & 7.084 & 2.016 & 7.294 & 2.508 & 22.267 & 3.254 & 10.967 & 3.054 & 8.110 \\
+			\quad \textit{Totale alloggi} & \textit{22.512} & & \textit{23.207} & & \textit{25.760} & & \textit{26.657} & & \textit{27.663} & \\
+			Altri interventi & -- & 3.729 & -- & 5.924 & -- & 8.860 & -- & 6.219 & -- & 8.355 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: Istat, Rilevazione dei bilanci degli enti per il diritto allo studio.}
+	\end{sidewaystable}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{I prestiti d'onore esistenti nel mondo, 1991}
+		\begin{tabular}{@{}lrr@{}}
+			\toprule
+			Paese & \makecell[tl]{Anno di avvio\\del programma} & \makecell[tl]{Studenti coinvolti\\(\% su totale)} \\
+			\midrule
+			Australia    & 1989 & 81,0 \\
+			Canada       & 1963 & -- \\
+			Stati Uniti  & 1964 & 59,0 \\
+			Danimarca    & 1975 & 28,0 \\
+			Finlandia    & 1986 & -- \\
+			Francia      & --   & 1,0 \\
+			Germania     & 1974 & 30,0 \\
+			Norvegia     & 1968 & 80,0 \\
+			Olanda       & --   & -- \\
+			Regno Unito  & 1990 & 7,0 \\
+			Svezia       & 1965 & -- \\
+			Giappone     & --   & 19,0 \\
+			Hong Kong    & 1969 & 26,0 \\
+			Singapore    & --   & 39,0 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: A.A.VV., \textit{Chi paga l'istruzione universitaria?}, Franco Angeli, Milano, 1993, p. 177.}
+	\end{table}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{I giovani (15--29 anni), per condizione e titolo di studio, 1995 (valori assoluti in migliaia e \%)}
+		\begin{tabular}{@{}lrrrrr@{}}
+			\toprule
+			\multirow{2}{*}{Titolo di studio} & \multicolumn{3}{c}{Forze di lavoro} & \multirow{2}{*}{\makecell[ct]{Non forze\\di lavoro}} & \multirow{2}{*}{Totale} \\
+			\cmidrule(lr){2-4}
+			& Occupati & In cerca & Totale & & \\
+			\midrule
+			\multicolumn{6}{@{}l}{\textbf{Valori assoluti (migliaia)}} \\
+			Dottorato                & 7    & 1   & 8    & 2    & 10 \\
+			Laurea                   & 160  & 84  & 244  & 81   & 325 \\
+			Laurea breve             & 24   & 11  & 35   & 13   & 49 \\
+			Diploma scuola superiore & 2.017 & 776 & 2.793 & 2.461 & 5.255 \\
+			Diploma scuola media     & 2.433 & 724 & 3.157 & 3.636 & 6.792 \\
+			Elementare               & 187  & 84  & 271  & 390  & 660 \\
+			\textbf{Totale}          & \textbf{4.829} & \textbf{1.681} & \textbf{6.510} & \textbf{6.583} & \textbf{13.092} \\
+			\midrule
+			\multicolumn{6}{@{}l}{\textbf{Valori \%}} \\
+			Dottorato                & 87,5 & 12,5 & 100,0 & 20,0 & 100,0 \\
+			Laurea                   & 65,6 & 34,4 & 100,0 & 24,9 & 100,0 \\
+			Laurea breve             & 68,6 & 31,4 & 100,0 & 26,5 & 100,0 \\
+			Diploma scuola superiore & 72,2 & 27,8 & 100,0 & 46,8 & 100,0 \\
+			Diploma scuola media     & 77,1 & 22,9 & 100,0 & 53,5 & 100,0 \\
+			Elementare               & 69,0 & 31,0 & 100,0 & 59,1 & 100,0 \\
+			\textbf{Totale}          & \textbf{74,2} & \textbf{25,8} & \textbf{100,0} & \textbf{50,3} & \textbf{100,0} \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Numero medio di mesi di ricerca di una prima occupazione e retribuzione minima richiesta per accettare un impiego, per titolo di studio e sesso}
+		\begin{tabular}{@{}lrrr@{\hspace{8pt}}rrr@{}}
+			\toprule
+			& \multicolumn{3}{c}{\makecell[ct]{Mesi medi\\di ricerca}} & \multicolumn{3}{c}{\makecell[ct]{Retribuzione minima richiesta\\(migliaia di lire al mese)}} \\
+			\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+			Titolo di studio & M & F & Tot. & M & F & Tot. \\
+			\midrule
+			\makecell[lt]{Laurea e dottorato\\(25--29 anni)} & 17 & 19 & 18 & 1.815 & 1.542 & 1.650 \\
+			\makecell[lt]{Diploma universitario\\e maturità (18--24 anni)} & 21 & 22 & 21 & 1.457 & 1.282 & 1.356 \\
+			\makecell[lt]{Qualifica e licenza media\\(15--24 anni)} & 26 & 27 & 26 & 1.373 & 1.161 & 1.268 \\
+			\makecell[lt]{Licenza elementare e\\nessun titolo (15--25 anni)} & 30 & 29 & 30 & 1.412 & 1.104 & 1.282 \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione Censis su dati Istat, Indagine sulle forze di lavoro, 1994.}
+	\end{table}
+	
+	\begin{sidewaystable}
+		\centering
+		\caption{Occupati per professione e titolo di studio}
+		\scriptsize
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{@{}lrrrrrrrrrr@{}}
+			\toprule
+			\multirow{2}{*}{Titolo di studio} & \makecell[ct]{Legislatori,\\dirigenti,\\imprenditori} & \makecell[ct]{Professioni\\intellettuali} & \makecell[ct]{Professioni\\tecniche\\intermedie} & \makecell[ct]{Professioni\\esecutive\\amm.ve} & \makecell[ct]{Vendita\\beni e\\servizi} & \makecell[ct]{Artigiani, operai\\specializzati,\\agricoltori} & \makecell[ct]{Conduttori\\impianti, operai,\\macchinisti} & \makecell[ct]{Professioni\\non\\qualificate} & \makecell[ct]{Forze\\armate} & Totale \\
+			\midrule
+			\multicolumn{11}{@{}l}{\textbf{Valori assoluti in migliaia}} \\
+			Dottorato & 8 & 46 & 11 & 5 & 6 & 5 & 2 & 3 & -- & 86 \\
+			Laurea & 171 & 1.176 & 300 & 94 & 47 & 21 & 7 & 10 & -- & 1.826 \\
+			Laurea breve & 1 & 38 & 51 & 11 & 15 & 3 & 1 & 2 & -- & 122 \\
+			Diploma di scuola superiore & 38 & 168 & 2.688 & 1.530 & 988 & 707 & 312 & 280 & 1 & 6.712 \\
+			Diploma di scuola media & 7 & 23 & 510 & 709 & 1.652 & 2.534 & 1.050 & 1.033 & 1 & 7.519 \\
+			Elementare & 3 & 5 & 85 & 133 & 659 & 1.622 & 516 & 721 & -- & 3.744 \\
+			\textbf{Totale} & \textbf{228} & \textbf{1.456} & \textbf{3.646} & \textbf{2.481} & \textbf{3.367} & \textbf{4.892} & \textbf{1.888} & \textbf{2.049} & \textbf{2} & \textbf{20.010} \\
+			\midrule
+			\multicolumn{11}{@{}l}{\textbf{Valori \% (composizione di ogni professione)}} \\
+			Dottorato & 3,5 & 3,2 & 0,3 & 0,2 & 0,2 & 0,1 & 0,1 & 0,1 & -- & 0,4 \\
+			Laurea & 75,0 & 80,8 & 8,2 & 3,8 & 1,4 & 0,4 & 0,4 & 0,5 & -- & 9,1 \\
+			Laurea breve & 0,4 & 2,6 & 1,4 & 0,4 & 0,4 & 0,1 & 0,1 & 0,1 & -- & 0,6 \\
+			Diploma di scuola superiore & 16,7 & 11,5 & 73,7 & 61,7 & 29,3 & 14,5 & 16,5 & 13,7 & 50,0 & 33,5 \\
+			Diploma di scuola media & 3,1 & 1,6 & 14,0 & 28,6 & 49,1 & 51,8 & 55,6 & 50,4 & 50,0 & 37,6 \\
+			Elementare & 1,3 & 0,3 & 2,3 & 5,4 & 19,6 & 33,2 & 27,3 & 35,2 & -- & 18,7 \\
+			\textbf{Totale} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} & \textbf{100,0} \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione su dati Istat, Indagine sulle forze di lavoro, 1995.}
+	\end{sidewaystable}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Spendibilità dei diplomi di scuola secondaria superiore e dei titoli di livello universitario (laurea e diploma), secondo le assunzioni previste dalle imprese nel biennio 1997--1999}
+		\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{@{}lrrrrr@{}}
+			\toprule
+			\multirow{2}{*}{Titoli di studio} & \multicolumn{2}{c}{Assunzioni} & \makecell[ct]{\% imprese\\fino a 49\\dipendenti} & \makecell[ct]{\% con necessità\\di ulteriore\\formazione} & \makecell[ct]{\% senza\\esperienza} \\
+			\cmidrule(lr){2-3}
+			& val.\ ass. & val.\ \% & & & \\
+			\midrule
+			\multicolumn{6}{@{}l}{\textbf{Diploma di scuola secondaria superiore}} \\
+			\quad indirizzo agro-alimentare        & 3.380 & 1,67 & 21,4 & 87,6 & 78,2 \\
+			\quad indirizzo tecnico-industriale   & 44.854 & 22,16 & 54,1 & 72,7 & 48,5 \\
+			\quad indirizzo amministrativo-aziendale & 41.880 & 20,69 & 56,5 & 65,5 & 53,4 \\
+			\quad altro indirizzo tecnico         & 7.799 & 3,85 & 61,7 & 60,4 & 44,0 \\
+			\quad maturità classica, scientifica, linguistica & 1.211 & 0,60 & 76,7 & 53,6 & 36,3 \\
+			\quad indirizzo non specificato       & 63.378 & 31,31 & 59,2 & 68,3 & 57,7 \\
+			\textbf{Totale}                       & \textbf{162.502} & \textbf{80,27} & \textbf{56,6} & \textbf{68,7} & \textbf{53,6} \\
+			\midrule
+			\multicolumn{6}{@{}l}{\textbf{Diploma universitario}} \\
+			\quad indirizzo tecnico-ingegneristico   & 1.097 & 0,54 & 51,1 & 62,9 & 56,5 \\
+			\quad indirizzo economico-giuridico-sociale & 854 & 0,42 & 80,7 & 81,9 & 56,9 \\
+			\quad indirizzo socio-pedagogico-letterario & 118 & 0,06 & 100,0 & 54,2 & 30,5 \\
+			\quad altro indirizzo                    & 191 & 0,09 & 67,5 & 62,8 & 21,5 \\
+			\textbf{Totale}                          & \textbf{2.260} & \textbf{1,12} & \textbf{66,8} & \textbf{69,5} & \textbf{52,7} \\
+			\midrule
+			\multicolumn{6}{@{}l}{\textbf{Laurea}} \\
+			\quad indirizzo agro-alimentare        & 481 & 0,24 & 51,4 & 60,5 & 4,8 \\
+			\quad indirizzo tecnico-ingegneristico & 10.800 & 5,33 & 20,2 & 88,0 & 29,4 \\
+			\quad indirizzo economico-giuridico-sociale & 17.254 & 8,52 & 35,7 & 91,6 & 51,1 \\
+			\quad indirizzo scientifico             & 6.323 & 3,12 & 28,9 & 86,2 & 44,2 \\
+			\quad indirizzo linguistico-letterario  & 792 & 0,39 & 31,2 & 84,1 & 29,8 \\
+			\quad indirizzo o laurea non specificata & 2.038 & 1,01 & 38,6 & 50,7 & 22,9 \\
+			\textbf{Totale}                         & \textbf{37.688} & \textbf{18,62} & \textbf{30,4} & \textbf{86,9} & \textbf{42,4} \\
+			\midrule
+			\textbf{Totale}                        & \textbf{202.450} & \textbf{100,00} & & & \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: elaborazione su dati Unioncamere -- Ministero del lavoro, Sistema informativo Excelsior.}
+	\end{table}
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Laureati in facoltà scientifiche per paese (quota \% sui laureati e per 100.000 della forza lavoro)}
+		\footnotesize
+		\begin{tabular}{@{}lrrrrr@{}}
+			\toprule
+			Paese & \makecell[ct]{Scienze\\naturali} & \makecell[ct]{Matematica e\\informatica} & \makecell[ct]{Inge-\\gneria} & \makecell[ct]{Totale titoli\\scientifici} & \makecell[ct]{Laureati in facoltà scientifici\\per 100.000 della forza lavoro\\(23--34 anni)} \\
+			\midrule
+			Giappone      & 2,9  & --  & 22,8 & 25,7 & 967,7 \\
+			USA           & 4,7  & 3,5 & 7,1  & 15,3 & 653,2 \\
+			Germania      & 9,1  & 3,7 & 18,9 & 31,7 & 675,1 \\
+			Francia       & --   & --  & --   & --   & -- \\
+			Canada        & 6,0  & 3,6 & 6,5  & 16,1 & 621,0 \\
+			\textbf{Italia} & \textbf{6,6} & \textbf{3,2} & \textbf{7,2} & \textbf{17,0} & \textbf{262,4} \\
+			Regno Unito   & 10,0 & 5,0 & 10,7 & 25,7 & 769,8 \\
+			Danimarca     & 5,9  & 1,5 & 18,8 & 26,1 & 671,7 \\
+			Svezia        & 4,9  & 4,2 & 17,0 & 26,1 & 404,3 \\
+			Austria       & 6,7  & 4,9 & 10,3 & 21,9 & -- \\
+			Belgio        & 4,3  & 1,7 & 26,3 & 32,2 & 450,1 \\
+			Olanda        & 7,6  & 1,6 & 13,1 & 22,3 & 251,8 \\
+			Irlanda       & 13,0 & 4,3 & 11,1 & 28,5 & -- \\
+			Spagna        & 5,9  & 2,9 & 7,2  & 16,0 & 504,2 \\
+			Portogallo    & --   & --  & --   & --   & -- \\
+			\bottomrule
+		\end{tabular}
+		
+		\smallskip
+		{\footnotesize Fonte: OCSE, 1993.}
+	\end{table}
+	
+	
+	
+\end{document}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
